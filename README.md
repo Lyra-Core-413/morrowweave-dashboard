@@ -4,7 +4,7 @@
 
 A free, bare-bones agent dashboard for beginners. It needs one command, nothing to install beyond Python, and no account anywhere. It comes with demo data for a made-up person, Sam Rivera, so you can see it working before you make it yours.
 
-> If this helped, all I ask is a sub: **[YouTube: YOUR-CHANNEL-LINK](https://www.youtube.com/)**
+> If this helped, all I ask is a sub: **[Subscribe on YouTube](https://www.youtube.com/channel/UCpHKLdmsvbM9BC6FI99L-mQ?sub_confirmation=1)**
 
 ## What's in it
 
@@ -123,4 +123,4 @@ Three promises are tests you can read and run yourself:
 
 MIT, see [LICENSE](LICENSE). Three.js (in `web/vendor/`) is MIT, © three.js authors.
 
-> Built with AI agents, test first. If it helped you, **[subscribe on YouTube](https://www.youtube.com/)**. That's all I ask.
+> Built with AI agents, test first. If it helped you, **[subscribe on YouTube](https://www.youtube.com/channel/UCpHKLdmsvbM9BC6FI99L-mQ?sub_confirmation=1)**. That's all I ask.
