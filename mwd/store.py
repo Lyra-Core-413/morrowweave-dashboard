@@ -35,6 +35,7 @@ class Store:
         self.data = self.root / "data"
         self.vault = self.root / "vault"
         self.demo = self.root / "demo"
+        self.inbox = self.root / "inbox" / "ambient"
         self.lock = threading.RLock()
 
     # -- seeding ------------------------------------------------------------
@@ -47,13 +48,15 @@ class Store:
                 if not dest.exists():
                     dest.write_text(fill_dates(src.read_text(encoding="utf-8"), today), encoding="utf-8")
             if not self.vault.exists():
-                self._copy_vault(today)
+                self._copy_tree(self.demo / "vault", self.vault, today)
+            if not self.inbox.exists() and (self.demo / "ambient").exists():
+                self._copy_tree(self.demo / "ambient", self.inbox, today)
 
-    def _copy_vault(self, today):
-        src_root = self.demo / "vault"
+    def _copy_tree(self, src_root, dest_root, today):
+        dest_root.mkdir(parents=True, exist_ok=True)
         for src in sorted(src_root.rglob("*")):
             rel = src.relative_to(src_root)
-            dest = self.vault / Path(*[fill_name(p, today) for p in rel.parts])
+            dest = dest_root / Path(*[fill_name(p, today) for p in rel.parts])
             if src.is_dir():
                 dest.mkdir(parents=True, exist_ok=True)
             else:
@@ -66,8 +69,9 @@ class Store:
                 for f in self.data.iterdir():
                     if f.name not in KEEP_ON_RESET and f.is_file():
                         f.unlink()
-            if self.vault.exists():
-                shutil.rmtree(self.vault)
+            for folder in (self.vault, self.inbox):
+                if folder.exists():
+                    shutil.rmtree(folder)
             self.ensure_seeded(today=today)
 
     # -- JSON ---------------------------------------------------------------

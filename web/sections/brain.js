@@ -20,7 +20,8 @@ export default {
     function drawLegend() {
       const notes = data.nodes.filter((n) => n.kind === 'note').length, mems = data.nodes.length - notes;
       legend.replaceChildren(...data.groups.map((g) => el('span', { class: 'pill' }, el('span', { class: 'swatch', 'data-c': groupColor(data.groups, g) }), '#' + g)),
-        el('span', { class: 'pill' }, el('span', { class: 'swatch', 'data-c': '#f3c77a' }), 'memory'));
+        el('span', { class: 'pill' }, el('span', { class: 'swatch', 'data-c': '#f3c77a' }), 'memory'),
+        el('span', { class: 'pill' }, el('span', { class: 'swatch', 'data-c': '#b6d7cd' }), 'heard'));
       for (const s of legend.querySelectorAll('.swatch')) s.style.background = s.dataset.c;
       hint.textContent = notes + ' notes and ' + mems + ' memories. Drag to turn it; click a point to read it.';
     }

@@ -5,11 +5,12 @@ import home from './sections/home.js';
 import today from './sections/today.js';
 import board from './sections/board.js';
 import agents from './sections/agents.js';
+import ambient from './sections/ambient.js';
 import memory from './sections/memory.js';
 import notes from './sections/notes.js';
 import brain from './sections/brain.js';
 
-const SECTIONS = [home, today, board, agents, memory, notes, brain];
+const SECTIONS = [home, today, board, agents, ambient, memory, notes, brain];
 const gate = document.getElementById('gate');
 const shell = document.getElementById('shell');
 const stage = document.getElementById('stage');
@@ -27,6 +28,7 @@ function go(id, opts) {
   }
   document.title = s.title + ' · MorrowWeave';
   s.mount(stage, { go, opts: opts || {}, refreshBadges });
+  refreshBadges();
   stage.focus({ preventScroll: true });
 }
 

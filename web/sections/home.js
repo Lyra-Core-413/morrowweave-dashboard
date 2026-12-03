@@ -59,14 +59,19 @@ export default {
     };
     const c = t.counts;
     const memStat = stat(c.memories_waiting, 'Memories to review', 'memory', true);
+    const heardLine = el('button', { type: 'button', class: 'heard-line' }, el('span', { class: 'live-dot', 'aria-hidden': 'true' }),
+      c.heard + (c.heard === 1 ? ' conversation' : ' conversations') + ' heard today · ' + c.worth_keeping + ' worth keeping');
+    heardLine.addEventListener('click', () => ctx.go('ambient'));
     const bg = el('div', { class: 'brain-bg', 'aria-hidden': 'true' });
     const scene = el('section', { class: 'home-scene', 'aria-label': 'Today at a glance' }, bg,
       el('div', { class: 'home-words' },
         clock,
         el('h1', { class: 'hello' }, greeting(name)),
         el('p', { class: 'headline' }, fmtDate(t.date) + '. ' + (t.profile.headline || '')),
+        heardLine,
         form, chips, answer),
       el('div', { class: 'stats' },
+        stat(c.heard, 'Heard today', 'ambient'),
         stat(c.mine, 'Yours today', 'board'),
         stat(c.wait, 'Waiting on others', 'board'),
         memStat,

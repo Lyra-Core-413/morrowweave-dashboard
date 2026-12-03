@@ -32,6 +32,8 @@ def main():
         store.reset_demo()
         print("Demo data and vault put back.")
     store.ensure_seeded()
+    from mwd import ambient
+    ambient.import_all(store)
     if a.reset_password:
         Auth(store).reset()
         print("Password forgotten. Pick a new one in the browser.")

@@ -2,11 +2,12 @@
 
 1. Something kept out never reaches an agent, the MCP bridge or the second brain.
 2. Nothing is remembered without Approve. Agents can only suggest.
+3. Hearing is not remembering: a transcript never reaches an agent, the bridge or the brain.
 """
 import json
 import unittest
 
-from mwd import agents, brain, memory, tools
+from mwd import agents, ambient, brain, memory, tools
 from tests.helpers import TODAY, cleanup, fresh_store
 
 SECRET = "Sam's surprise party is on Friday"
@@ -48,6 +49,43 @@ class KeptOutStaysOut(unittest.TestCase):
         memory.keep_out(self.store, item["id"])
         self.assertNotIn("Spanish", json.dumps(brain.nodes(self.store)))
         self.assertNotIn("Spanish", json.dumps(tools.call(self.store, "read_memory", {})))
+
+
+class HearingIsNotRemembering(unittest.TestCase):
+    """Promise 4: a transcript never reaches an agent, the bridge or the brain."""
+
+    def setUp(self):
+        self.store = fresh_store()
+        ambient.import_all(self.store)
+        self.line = "The login bug is driving me mad"
+
+    def tearDown(self):
+        cleanup(self.store)
+
+    def test_transcript_not_in_agent_context(self):
+        self.assertNotIn(self.line, agents.build_context(self.store, today=TODAY))
+
+    def test_transcript_not_given_by_the_bridge(self):
+        for name, args in [("read_memory", {}), ("search_notes", {"query": "login bug"}), ("list_recent_notes", {})]:
+            self.assertNotIn(self.line, json.dumps(tools.call(self.store, name, args)), name)
+
+    def test_transcript_not_in_the_brain(self):
+        self.assertNotIn(self.line, json.dumps(brain.nodes(self.store)))
+
+    def test_suggestions_from_a_conversation_wait_for_approve(self):
+        self.assertNotIn("ramen", agents.build_context(self.store, today=TODAY))
+        self.assertNotIn("ramen", json.dumps(brain.nodes(self.store)))
+
+    def test_kept_out_conversation_takes_its_memories(self):
+        conv = [c for c in ambient.day(self.store, TODAY.isoformat())["conversations"] if "Lunch" in c["title"]][0]
+        for m in memory.lists(self.store)["waiting"]:
+            if m.get("from_conv") == conv["id"]:
+                memory.approve(self.store, m["id"])
+        self.assertIn("ramen", agents.build_context(self.store, today=TODAY))
+        ambient.keep_out(self.store, conv["id"])
+        self.assertNotIn("ramen", agents.build_context(self.store, today=TODAY))
+        self.assertNotIn("ramen", json.dumps(tools.call(self.store, "read_memory", {})))
+        self.assertNotIn("ramen", json.dumps(brain.nodes(self.store)))
 
 
 class NothingRememberedWithoutApprove(unittest.TestCase):

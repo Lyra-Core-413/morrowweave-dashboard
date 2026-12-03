@@ -9,6 +9,7 @@ def nodes(store):
                     "group": (n["tags"] or ["notes"])[0], "tags": n["tags"], "date": n["date"]})
     for m in memory.visible(store):
         out.append({"id": "m:" + m["id"], "kind": "memory", "title": m["text"], "text": m["text"],
-                    "group": (m.get("tags") or ["general"])[0], "tags": m.get("tags", []), "by": m.get("by")})
+                    "group": (m.get("tags") or ["general"])[0], "tags": m.get("tags", []), "by": m.get("by"),
+                    "heard": m.get("by") == "ambient"})
     groups = sorted({n["group"] for n in out})
     return {"nodes": out, "groups": groups}

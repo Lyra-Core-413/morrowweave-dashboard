@@ -42,7 +42,7 @@ def lists(store):
     }
 
 
-def suggest(store, text, tags=(), by="you"):
+def suggest(store, text, tags=(), by="you", from_conv=None):
     text = " ".join(str(text or "").split())
     if not text:
         raise ValueError("a memory needs some words")
@@ -61,6 +61,8 @@ def suggest(store, text, tags=(), by="you"):
             "status": "pending",
             "created": dt.date.today().isoformat(),
         }
+        if from_conv:
+            item["from_conv"] = from_conv
         items.append(item)
         store.write("memories", {"items": items})
         return item

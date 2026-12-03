@@ -14,3 +14,12 @@ Each ticket is built test-first: a failing test, then the code, then all tests p
 10. **Web.** The shell (sidebar and sign-in) and the eight sections. The brain is drawn in 3D, with a 2D fallback.
 11. **README.** The four levels, the three promises, the one ask, and setup for Hermes and Claude Code.
 12. **Personal-data scan** before anything is published.
+
+## Ambient
+
+13. **Readers:** `.md`/`.txt` (frontmatter, `## Summary`, `Speaker: text` lines, date from frontmatter or path), Omi `.json`, simple `.json`, `.srt`.
+14. **Import:** scan `inbox/ambient/`, give each file a stable id, keep conversations in `data/ambient.json`, make suggestions once.
+15. **Keep out / let back in** for a whole conversation, together with what came from it.
+16. **Privacy tests** (promise 4), plus Home counts and the brain colour.
+17. **Server routes and the Ambient section**, Summarise with Ollama, Home line.
+18. **README:** the ambient level, `bee sync`, other wearables.

@@ -15,7 +15,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from mwd import agents, brain, memory, tasks, vault
+from mwd import agents, ambient, brain, memory, tasks, vault
 from mwd.auth import Auth
 
 APP = Path(__file__).resolve().parent.parent
@@ -227,9 +227,12 @@ def make_server(store, host="127.0.0.1", port=8840, today=None):
             if path == "/api/board":
                 return {"lanes": tasks.board(store, today=today)}
             if path == "/api/memory":
+                ambient.import_all(store)
                 return memory.lists(store)
             if path == "/api/agents":
                 return {"agents": app.agent_list(fresh="fresh" in q)}
+            if path == "/api/ambient":
+                return ambient.day(store, (q.get("date") or [today.isoformat()])[0])
             if path == "/api/brain":
                 return brain.nodes(store)
             if path == "/api/notes":
@@ -261,6 +264,12 @@ def make_server(store, host="127.0.0.1", port=8840, today=None):
                 if move not in memory.MOVES:
                     raise KeyError(move)
                 return {"item": getattr(memory, move)(store, str(d.get("id")))}
+            if path == "/api/ambient/refresh":
+                return ambient.import_all(store)
+            if path in ("/api/ambient/keep_out", "/api/ambient/let_back_in"):
+                return {"item": getattr(ambient, path.rsplit("/", 1)[1])(store, str(d.get("id")))}
+            if path == "/api/ambient/summarise":
+                return ambient.summarise(store, str(d.get("id")), agents.run_ollama)
             if path == "/api/agents/chat":
                 history = d.get("history") if isinstance(d.get("history"), list) else []
                 return agents.chat(store, str(d.get("agent")), d.get("message"), history=history, today=today,

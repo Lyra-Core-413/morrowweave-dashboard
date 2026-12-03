@@ -48,3 +48,15 @@ A free, bare-bones agent dashboard that a beginner can clone and run with one co
 ## Out
 
 Flow, operations, meetings, phone notifications, purpose and drift, firewall, grants, runs and sources, worlds, voices, workspace tasks, remote access, and starting work sessions. There are no prices or sales anywhere.
+
+## Ambient (added Dec 2, 2026)
+
+"What your AI heard today." Conversations from a wearable, with one rule: **hearing is not remembering.**
+
+- **In:** files dropped into `inbox/ambient/` (any depth): `.md` and `.txt` (Bee's `bee sync` output, Plaud, Limitless), `.json` (Omi's `transcript_segments` shape, or a simple `{title, date, time, summary, transcript}`) and `.srt`. Import runs at start-up and on Refresh. Demo transcripts for Sam come from `demo/ambient/`.
+- **Each conversation** has a title, date, time, source, summary and transcript. It lives in Ambient only. Agents, the bridge and the second brain never see a raw transcript.
+- **Suggestions:** on import, the Demo rules pull out things worth keeping ("I really like…", "remember…") as **memory suggestions**. Memories wait in Memory and need your Approve. To-dos ("I need to…", "remind me to…") become **task suggestions**, which go to Board → To sort. Each suggestion is made once per conversation. With Ollama, **Summarise with Ollama** rewrites the summary and adds suggestions, all on this PC.
+- **Keep out a conversation:** it is hidden, its waiting suggestions are withdrawn, its approved memories are kept out, and its unsorted tasks leave the board. **Let back in** reverses all of that.
+- **Home:** a "Heard today" count, and a line under the headline: "3 conversations today · 2 things worth keeping".
+- **Second brain:** approved memories that came from ambient glow mint.
+- **Promise 4, a test:** a transcript never reaches an agent, the bridge or the brain, and keeping out a conversation removes everything that came from it.

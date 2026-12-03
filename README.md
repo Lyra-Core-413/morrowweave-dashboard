@@ -1,6 +1,6 @@
 # MorrowWeave Agentic Dashboard
 
-**Your agents, your day, and a memory you control, on one private page on your own PC.**
+**Your agents, your day, what your AI heard, and a memory you control, on one private page on your own PC.**
 
 A free, bare-bones agent dashboard for beginners. It needs one command, nothing to install beyond Python, and no account anywhere. It comes with demo data for a made-up person, Sam Rivera, so you can see it working before you make it yours.
 
@@ -14,6 +14,7 @@ A free, bare-bones agent dashboard for beginners. It needs one command, nothing 
 | **Today** | Next up, today's tasks and calendar, and the three days ahead. |
 | **Board** | Four lanes: To sort, Yours today, Waiting on others, Done today. |
 | **Agents** | Chat with Demo, Ollama, Claude Code, Codex or Hermes. Each reply says who answered and which tools really ran. |
+| **Ambient** | What your AI heard today, from a wearable like Bee or Omi. What's worth keeping waits for your OK. |
 | **Memory** | What your agents may remember. **Approve**, **Decline**, **Keep out of memory**, **Let back in**. |
 | **Notes** | Your agents' shared notebook. It is an Obsidian vault: rules, a "read first" page, a handoff and daily notes. |
 | **Second brain** | Every note and approved memory as a point of light in 3D, grouped by tag. Click one to read it. |
@@ -52,7 +53,23 @@ The Demo agent only has set replies. For real answers that never leave your PC, 
 
 **You should now see:** the Ollama card turns green. Ask it about your day. It reads only three things: the vault's "Read first" page, today, and the memories you approved.
 
-## Level 3: Agents that remember (the MCP bridge)
+## Level 3: Ambient AI: what your AI heard
+
+Wear an AI pin or pendant, and its conversations can show up on the **Ambient** page. Sam's demo day already has some.
+
+Drop transcript files into `inbox/ambient/` (any folder depth), then press **Check the inbox**:
+
+| From | How |
+|---|---|
+| **Bee** | Turn on Developer Mode in the Bee app, install the [Bee CLI](https://docs.bee.computer/docs/sync), and run `bee sync`. Put (or point) its `bee-sync` folder inside `inbox/ambient/`. Its `conversations/` Markdown files are read as they are. |
+| **Omi** | Save conversations as JSON (the `transcript_segments` shape). |
+| **Plaud, Limitless, anything else** | `.txt`, `.md` or `.srt` files. `Name: words` lines become speakers. A date in the file or folder name sets the day. |
+
+**Hearing is not remembering.** A transcript stays on the Ambient page. No agent, the bridge and the second brain never read it. Things you said that are worth keeping ("I really like…", "remind me to…") become *suggestions*. Memories wait in Memory for your Approve, and to-dos go to Board → To sort. **Keep out this conversation** removes it and everything that came from it. With Ollama installed, **Summarise with Ollama** writes a better summary, all on your PC.
+
+**You should now see:** on Home, "3 conversations heard today · 3 worth keeping". Approve "I really like spicy ramen" in Memory, and it glows mint in the second brain.
+
+## Level 4: Agents that remember (the MCP bridge)
 
 `mcp_server.py` is a small [MCP](https://modelcontextprotocol.io) server. Agents start it themselves and get four **read-only** tools:
 
@@ -82,7 +99,7 @@ claude mcp add morrowweave -- python /full/path/to/morrowweave-dashboard/mcp_ser
 
 **Obsidian:** open the `vault/` folder as a vault (or press **Open in Obsidian** on the Notes page). Write your own notes there and the agents and the second brain pick them up.
 
-## Level 4: Build it like an engineer
+## Level 5: Build it like an engineer
 
 This dashboard was built the way I now build everything:
 
@@ -99,14 +116,16 @@ The skills for this are free: [Matt Pocock's skills](https://github.com/mattpoco
 python -m unittest
 ```
 
-Three promises are tests you can read and run yourself:
+Four promises are tests you can read and run yourself:
 
 1. **Kept out stays out.** A memory you keep out never reaches an agent, the MCP bridge or the second brain ([tests/test_privacy.py](tests/test_privacy.py)).
 2. **Nothing is remembered without your Approve.** Agents can only suggest ([tests/test_privacy.py](tests/test_privacy.py)).
-3. **It answers your PC only.** It listens on 127.0.0.1, refuses other addresses, refuses pages pretending to be it, and refuses writes from other sites ([tests/test_server.py](tests/test_server.py)).
+3. **Hearing is not remembering.** A transcript never reaches an agent, the bridge or the brain, and keeping out a conversation takes everything that came from it ([tests/test_privacy.py](tests/test_privacy.py)).
+4. **It answers your PC only.** It listens on 127.0.0.1, refuses other addresses, refuses pages pretending to be it, and refuses writes from other sites ([tests/test_server.py](tests/test_server.py)).
 
 ## Where your things go
 
+- `inbox/ambient/` holds your transcripts; git ignores it.
 - `data/` holds your tasks, calendar, memories, the hash of your password, and the bridge log. `vault/` holds your notes. Both stay on your PC, and git ignores both.
 - **Demo and Ollama** send nothing anywhere.
 - **Claude Code, Codex and Hermes** send what they're given to their own provider (Anthropic, OpenAI, or whatever Hermes is set to use). What they're given: the "Read first" page, today's tasks and calendar, approved memories, and whatever they read through the bridge. Each agent card says where it sends.

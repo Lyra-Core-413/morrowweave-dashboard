@@ -52,7 +52,7 @@ function place(nodes, groups) {
     const phi = (r() - 0.5) * 1.1;
     const [x, y, z] = surface(theta, phi, side);
     const depth = 0.86 + r() * 0.1, cx = side * 0.32;
-    return { ...n, pos: [cx + (x - cx) * depth, y * depth, z * depth], color: n.kind === 'memory' ? '#f3c77a' : GROUP_COLORS[gi % GROUP_COLORS.length] };
+    return { ...n, pos: [cx + (x - cx) * depth, y * depth, z * depth], color: n.heard ? '#b6d7cd' : n.kind === 'memory' ? '#f3c77a' : GROUP_COLORS[gi % GROUP_COLORS.length] };
   });
 }
 

@@ -1,0 +1,10 @@
+{
+  "structured": {"title": "Evening on Streaks", "overview": "Sam talked through the streak counter out loud while coding."},
+  "started_at": "{{day-1}}T19:05:00",
+  "source": "demo wearable (Omi format)",
+  "transcript_segments": [
+    {"speaker_name": "Sam", "text": "Okay, the streak counter breaks when a day is skipped across midnight."},
+    {"speaker_name": "Sam", "text": "I work best when I write the test first, remember that."},
+    {"speaker_name": "Sam", "text": "I need to add a reminder feature after the login fix."}
+  ]
+}

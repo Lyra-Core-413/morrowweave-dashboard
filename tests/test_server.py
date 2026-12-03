@@ -141,6 +141,19 @@ class ServerTest(unittest.TestCase):
         self.assertIn("Read this first", body["text"])
         self.assertEqual(self.req("GET", "/api/notes/read?path=../data/auth.json", cookie=self.cookie)[0], 400)
 
+    def test_ambient(self):
+        status, body, _ = self.req("GET", "/api/ambient?date=" + TODAY.isoformat(), cookie=self.cookie)
+        self.assertEqual(status, 200)
+        conv = [c for c in body["conversations"] if c["title"] == "Morning standup"][0]
+        self.assertTrue(conv["lines"])
+        self.assertEqual(self.req("POST", "/api/ambient/keep_out", {"id": conv["id"]}, cookie=self.cookie)[0], 200)
+        body = self.req("GET", "/api/ambient?date=" + TODAY.isoformat(), cookie=self.cookie)[1]
+        self.assertNotIn(conv["id"], [c["id"] for c in body["conversations"]])
+        self.assertIn(conv["id"], [c["id"] for c in body["kept_out"]])
+        self.req("POST", "/api/ambient/let_back_in", {"id": conv["id"]}, cookie=self.cookie)
+        home = self.req("GET", "/api/home", cookie=self.cookie)[1]
+        self.assertIn("heard", home["today"]["counts"])
+
     def test_demo_chat(self):
         status, body, _ = self.req("POST", "/api/agents/chat", {"agent": "demo", "message": "what's on today?"},
                                    cookie=self.cookie)

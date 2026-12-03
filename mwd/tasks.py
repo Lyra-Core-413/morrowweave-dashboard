@@ -38,7 +38,7 @@ def board(store, today=None):
     return out
 
 
-def add(store, title, lane="sort", owner="", due=None):
+def add(store, title, lane="sort", owner="", due=None, from_conv=None):
     title = " ".join(str(title or "").split())
     if not title:
         raise ValueError("a task needs a title")
@@ -52,6 +52,8 @@ def add(store, title, lane="sort", owner="", due=None):
             item["due"] = due
         if lane == "wait":
             item["waiting_on"] = owner[:60] or "someone"
+        if from_conv:
+            item["from_conv"], item["where"] = from_conv, "heard"
         items.append(item)
         store.write("tasks", {"items": items})
         return item
@@ -101,6 +103,8 @@ def today(store, today=None):
         ahead.append({"date": d, "events": sorted([e for e in cal if e.get("date") == d], key=by_time),
                       "due": [t for t in b["mine"] + b["wait"] if t.get("due") == d]})
     mine = b["mine"]
+    from mwd import ambient  # late import: ambient uses this module
+    heard = ambient.counts(store, day)
     return {
         "date": day,
         "profile": store.read("profile", default={"name": "there"}),
@@ -110,6 +114,8 @@ def today(store, today=None):
             "sort": len(b["sort"]),
             "done_today": len(b["done"]),
             "memories_waiting": len(memory.lists(store)["waiting"]),
+            "heard": heard["heard"],
+            "worth_keeping": heard["worth_keeping"],
         },
         "next_up": mine[0] if mine else None,
         "top": mine[:3],
