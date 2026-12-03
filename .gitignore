@@ -1,0 +1,7 @@
+# Your own data and notes stay on your PC. They are made from demo/ on the first run.
+/data/
+/vault/
+__pycache__/
+*.pyc
+.DS_Store
+.obsidian/workspace*.json

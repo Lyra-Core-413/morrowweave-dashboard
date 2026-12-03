@@ -1,0 +1,11 @@
+{
+  "items": [
+    {"date": "{{day+0}}", "time": "09:30", "title": "Standup", "where": "Day job"},
+    {"date": "{{day+0}}", "time": "12:30", "title": "Lunch with Alex", "where": "Corner cafe"},
+    {"date": "{{day+0}}", "time": "16:00", "title": "Dentist", "where": "Main St clinic"},
+    {"date": "{{day+0}}", "time": "19:00", "title": "One hour on Streaks", "where": "Home"},
+    {"date": "{{day+1}}", "time": "10:00", "title": "Design review", "where": "Day job"},
+    {"date": "{{day+2}}", "time": "18:30", "title": "Beginner coders meetup", "where": "Library"},
+    {"date": "{{day+3}}", "time": "08:00", "title": "Morning run", "where": "River path"}
+  ]
+}

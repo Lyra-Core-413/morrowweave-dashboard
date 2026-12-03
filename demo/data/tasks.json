@@ -1,0 +1,13 @@
+{
+  "items": [
+    {"id": "t1", "title": "Fix the login bug in Streaks", "lane": "mine", "owner": "me", "due": "{{day+0}}", "where": "side project"},
+    {"id": "t2", "title": "Write notes for tomorrow's standup", "lane": "mine", "owner": "me", "due": "{{day+0}}", "where": "day job"},
+    {"id": "t3", "title": "Add a test for the streak counter", "lane": "mine", "owner": "me", "due": "{{day+1}}", "where": "side project"},
+    {"id": "t4", "title": "Try a local model with Ollama", "lane": "sort", "owner": "", "where": "learning"},
+    {"id": "t5", "title": "Reply to Jordan about the design review", "lane": "sort", "owner": "", "where": "day job"},
+    {"id": "t6", "title": "Renew the library books", "lane": "sort", "owner": "", "where": "home"},
+    {"id": "t7", "title": "Feedback on the onboarding screens", "lane": "wait", "owner": "me", "waiting_on": "Priya", "chase": "{{day+2}}", "where": "side project"},
+    {"id": "t8", "title": "Quote for the laptop memory upgrade", "lane": "wait", "owner": "me", "waiting_on": "IT desk", "chase": "{{day+1}}", "where": "day job"},
+    {"id": "t9", "title": "Push Streaks to GitHub", "lane": "done", "owner": "me", "done_on": "{{day+0}}", "prev_lane": "mine", "where": "side project"}
+  ]
+}

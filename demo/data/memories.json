@@ -1,0 +1,12 @@
+{
+  "items": [
+    {"id": "m1", "text": "Sam is building a habit tracker called Streaks in the evenings.", "tags": ["project"], "by": "you", "status": "approved", "created": "{{day-6}}"},
+    {"id": "m2", "text": "Sam thinks best before 10 in the morning.", "tags": ["work"], "by": "claude", "status": "approved", "created": "{{day-5}}"},
+    {"id": "m3", "text": "Sam is learning Python and JavaScript.", "tags": ["learning"], "by": "you", "status": "approved", "created": "{{day-5}}"},
+    {"id": "m4", "text": "Sam's day job is customer support at a software company.", "tags": ["work"], "by": "you", "status": "approved", "created": "{{day-4}}"},
+    {"id": "m5", "text": "Sam wants every new feature to start with a failing test.", "tags": ["engineering"], "by": "hermes", "status": "approved", "created": "{{day-2}}"},
+    {"id": "m6", "text": "Sam wants to launch Streaks by spring.", "tags": ["project"], "by": "claude", "status": "pending", "created": "{{day-1}}"},
+    {"id": "m7", "text": "Sam drinks a lot of coffee after lunch.", "tags": ["life"], "by": "demo", "status": "pending", "created": "{{day+0}}"},
+    {"id": "m8", "text": "Sam's rent and salary figures.", "tags": ["money"], "by": "you", "status": "kept_out", "created": "{{day-3}}"}
+  ]
+}
