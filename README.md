@@ -25,7 +25,7 @@ Behind all of it is a **sign-in**. You pick a password the first time.
 You need [Python 3.9 or newer](https://www.python.org/downloads/). Nothing else.
 
 ```
-git clone https://github.com/YOUR-NAME/morrowweave-dashboard.git
+git clone https://github.com/Lyra-Core-413/morrowweave-dashboard.git
 cd morrowweave-dashboard
 python serve.py
 ```
