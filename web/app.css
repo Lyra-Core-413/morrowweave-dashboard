@@ -73,7 +73,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   padding: 20px 12px; border-right: 1px solid var(--line); background: rgba(6, 8, 14, 0.6); backdrop-filter: blur(12px);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; padding: 0 8px; }
-.brand-mark { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 200deg, var(--cyan), var(--violet), var(--warm), var(--cyan)); }
+.brand-mark { width: 26px; height: 26px; border-radius: 7px; flex: none; }
+.wordmark { font-weight: 400; letter-spacing: -0.03em; font-size: 17px; color: #f6f4ef; }
+.wordmark b { font-weight: 650; }
 .nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .nav a {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 9px;

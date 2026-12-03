@@ -67,7 +67,7 @@ function showGate(state) {
     } catch (x) { err.textContent = x.message; btn.disabled = false; pw.select(); }
   });
   gate.replaceChildren(el('div', { class: 'gate-card' },
-    el('div', { class: 'brand' }, el('span', { class: 'brand-mark' }), el('span', {}, 'MorrowWeave')),
+    el('div', { class: 'brand' }, el('img', { class: 'brand-mark', src: '/web/icon.svg', alt: '' }), el('span', { class: 'wordmark' }, el('b', {}, 'Morrow'), 'Weave')),
     el('h1', {}, first ? 'Welcome' : 'Welcome back'),
     el('p', { class: 'muted' }, first
       ? 'This dashboard runs on your PC only. Pick a password so only you can open it. Only a scrambled copy of it is kept.'
